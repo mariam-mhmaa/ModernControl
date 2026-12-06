@@ -1,0 +1,2 @@
+SimTrainingTransitions,PhysicalHoldoutSamples,MeanOldReward,MeanRevisedReward,MaxActorParameterChange,MaxCritic1ParameterChange,MaxCritic2ParameterChange,MaxHoldoutActionChange,HoldoutVoltageRMSE_V,OriginRequested_V
+8000,2000,0.998125948193539,0.992555877926034,0,0.0937442872673273,0.0904553979635239,0,0.0261120656505252,0

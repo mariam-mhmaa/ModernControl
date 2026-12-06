@@ -1,0 +1,158 @@
+%implements "chartSource" "C"
+%function ChartConfig(block, system) void
+  %createrecord chartConfiguration { ...
+          executeAtInitialization  0 ...
+  }
+  %return chartConfiguration
+%endfunction
+%function ChartDataMap(block, system) void
+  %createrecord ChartDataElements {\
+    NumChartData   20 \
+    ChartDataDefaults {\
+      RecordType   "ChartData"\
+      Dimensions   []\
+      IsTestPoint  0\
+    }\
+    ChartData {\
+      Name         "sfEvent"\
+      Description  "ActiveChartEvent"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "doneDoubleBufferReInit"\
+      Description  "DoubleBufferInitCheck"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "state"\
+      Description  "EmlPersistent"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  "Furuta_Hardware_Reversal:35:211-216"\
+    }\
+    ChartData {\
+      Name         "state_not_empty"\
+      Description  "EmlPersistentSentinel"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  "Furuta_Hardware_Reversal:35:211-216"\
+    }\
+    ChartData {\
+      Name         "direction"\
+      Description  "EmlPersistent"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  "Furuta_Hardware_Reversal:35:217-226"\
+    }\
+    ChartData {\
+      Name         "direction_not_empty"\
+      Description  "EmlPersistentSentinel"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  "Furuta_Hardware_Reversal:35:217-226"\
+    }\
+    ChartData {\
+      Name         "origin"\
+      Description  "EmlPersistent"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  "Furuta_Hardware_Reversal:35:227-233"\
+    }\
+    ChartData {\
+      Name         "origin_not_empty"\
+      Description  "EmlPersistentSentinel"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  "Furuta_Hardware_Reversal:35:227-233"\
+    }\
+    ChartData {\
+      Name         "lastCount"\
+      Description  "EmlPersistent"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  "Furuta_Hardware_Reversal:35:234-243"\
+    }\
+    ChartData {\
+      Name         "lastCount_not_empty"\
+      Description  "EmlPersistentSentinel"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  "Furuta_Hardware_Reversal:35:234-243"\
+    }\
+    ChartData {\
+      Name         "best"\
+      Description  "EmlPersistent"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  "Furuta_Hardware_Reversal:35:244-248"\
+    }\
+    ChartData {\
+      Name         "best_not_empty"\
+      Description  "EmlPersistentSentinel"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  "Furuta_Hardware_Reversal:35:244-248"\
+    }\
+    ChartData {\
+      Name         "quiet"\
+      Description  "EmlPersistent"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  "Furuta_Hardware_Reversal:35:249-254"\
+    }\
+    ChartData {\
+      Name         "quiet_not_empty"\
+      Description  "EmlPersistentSentinel"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  "Furuta_Hardware_Reversal:35:249-254"\
+    }\
+    ChartData {\
+      Name         "paused"\
+      Description  "EmlPersistent"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  "Furuta_Hardware_Reversal:35:255-261"\
+    }\
+    ChartData {\
+      Name         "paused_not_empty"\
+      Description  "EmlPersistentSentinel"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  "Furuta_Hardware_Reversal:35:255-261"\
+    }\
+    ChartData {\
+      Name         "stalled"\
+      Description  "EmlPersistent"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  "Furuta_Hardware_Reversal:35:262-269"\
+    }\
+    ChartData {\
+      Name         "stalled_not_empty"\
+      Description  "EmlPersistentSentinel"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  "Furuta_Hardware_Reversal:35:262-269"\
+    }\
+    ChartData {\
+      Name         "faultReason"\
+      Description  "EmlPersistent"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  "Furuta_Hardware_Reversal:35:270-281"\
+    }\
+    ChartData {\
+      Name         "faultReason_not_empty"\
+      Description  "EmlPersistentSentinel"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  "Furuta_Hardware_Reversal:35:270-281"\
+    }\
+  }
+  %return ChartDataElements
+%endfunction

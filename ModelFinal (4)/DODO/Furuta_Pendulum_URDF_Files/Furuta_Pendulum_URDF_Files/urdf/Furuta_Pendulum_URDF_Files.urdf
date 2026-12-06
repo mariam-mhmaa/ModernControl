@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot
+  name="Furuta_Pendulum_URDF_Files">
+  <link
+    name="Base_Link">
+    <inertial>
+      <origin
+        xyz="-0.002016 -0.000836 0.124345"
+        rpy="0 0 0" />
+      <mass
+        value="1.237" />
+      <inertia
+        ixx="0.008214142"
+        ixy="-0.000059395"
+        ixz="-0.000175445"
+        iyy="0.008347285"
+        iyz="-0.000092012"
+        izz="0.003398780" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://Furuta_Pendulum_URDF_Files/meshes/Base_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://Furuta_Pendulum_URDF_Files/meshes/Base_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="Motor_Link">
+    <inertial>
+      <origin
+        xyz="0.002765 0.001018 0.002714"
+        rpy="0 0 0" />
+      <mass
+        value="0.078" />
+      <inertia
+        ixx="0.000079867"
+        ixy="-0.000000826"
+        ixz="-0.000007951"
+        iyy="0.000081875"
+        iyz="-0.000002734"
+        izz="0.000026104" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://Furuta_Pendulum_URDF_Files/meshes/Motor_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://Furuta_Pendulum_URDF_Files/meshes/Motor_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Motor_Joint"
+    type="continuous">
+    <origin
+      xyz="0 0 0.254299999999999"
+      rpy="0 0 0" />
+    <parent
+      link="Base_Link" />
+    <child
+      link="Motor_Link" />
+    <axis
+      xyz="0 0 1" />
+  </joint>
+  <link
+    name="Pendulum_Link">
+    <!-- Inventor COG [0, -56.470, 343.208] mm, hinge [0, -2.500, 296.800] mm.
+         Resolve the relative CAD vector into link axes (X, Z, -Y).
+         COM inertia is converted from kg*mm^2 to kg*m^2. -->
+    <inertial>
+      <origin
+        xyz="0 0.046408 0.053970"
+        rpy="0 0 0" />
+      <mass
+        value="0.015" />
+      <inertia
+        ixx="1.1718E-05"
+        ixy="0"
+        ixz="0"
+        iyy="3.2E-08"
+        iyz="0"
+        izz="1.1718E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://Furuta_Pendulum_URDF_Files/meshes/Pendulum_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://Furuta_Pendulum_URDF_Files/meshes/Pendulum_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Pendulum_Joint"
+    type="continuous">
+    <origin
+      xyz="-0.000165310464597238 -0.00249452849603991 0.0425000000000002"
+      rpy="1.5707963267949 0 -0.0661724638091698" />
+    <parent
+      link="Motor_Link" />
+    <child
+      link="Pendulum_Link" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+</robot>
