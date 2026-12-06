@@ -1,0 +1,7 @@
+Case,CaptureTime_s,FinalPendulum_deg,PeakArm_deg,PeakVoltage_V,FinalMode,Pass,Notes
+PID,4.575,0.00415677787649817,19.5030118722647,7.57647058823529,2,1,Nominal capture and last 2 seconds within 2 deg; simulation only.
+PolePlacement,4.575,-0.00335042852367859,19.5030118722647,7.57647058823529,3,1,Nominal capture and last 2 seconds within 2 deg; simulation only.
+LQR,4.575,-0.000949067960018007,19.5030118722647,9.6,4,1,Nominal capture and last 2 seconds within 2 deg; simulation only.
+SAC,4.575,-0.00203002151229116,19.5030118722647,7.57647058823529,5,1,Nominal capture and last 2 seconds within 2 deg; simulation only.
+EStopDuringSwing,NaN,179.999999999061,19.5030118722647,3.57647058823529,0,1,Zero commanded voltage after test stop; not a physical E-stop test.
+StopDuringSwing,NaN,179.999999999061,19.5030118722647,3.57647058823529,0,1,Zero commanded voltage after test stop; not a physical E-stop test.
