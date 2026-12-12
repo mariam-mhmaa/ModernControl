@@ -1,24 +1,44 @@
 
+
 %% Swing-up physical parameters
 
 SU_Jpivot = J1 + m1*l1^2;
-SU_Etarget = 2*m1*g*l1;
+SU_mgl = m1*g*l1;
+SU_coupling = m1*L0*l1;
+SU_Etarget = 2*SU_mgl;
 
-%% Initial controller tuning
+%% PFL swing-up controller tuning
 
-SU_Ks = 300;       % Energy gain [V/J]
-SU_Kp = 1;         % Arm position gain
-SU_Kd = 0.025;       % Arm velocity gain
-SU_Vlimit = 4;     % Requested voltage limit [V]
-SU_sign = -1;      % Initial direction convention
+SU_kE = 12700;      % Energy to acceleration gain
+SU_Kp = 25;         % Arm position correction
+SU_Kd = 8;          % Arm velocity correction
 
-%% Parameter vector for Simulink
+SU_AccelLimit = 250; % Angular acceleration [rad/s^2]
+SU_Vlimit = 8;      % Requested voltage limit [V]
 
-SU_params = [SU_Jpivot, m1*g*l1, SU_Etarget, ...
-             SU_Ks, SU_Kp, SU_Kd, ...
-             SU_Vlimit, V_max, SU_sign];
+%% Parameter vector
+
+SU_params = [I0, SU_Jpivot, SU_mgl, ...
+             SU_coupling, B0, B1, ...
+             Rm, Kt, Ke, ...
+             SU_kE, SU_Kp, SU_Kd, ...
+             SU_AccelLimit, SU_Vlimit, V_max];
+
 
 %% Swing-up initial conditions
 
 SU_theta0_initial = 0;
 SU_theta1_initial = pi - 0.05;
+
+%% Swing-up sampling time
+SU_Ts = 0.005;
+
+%% Initial conditions
+SU_theta0_initial = 0;
+SU_theta1_initial = pi - 0.05;
+
+%% Initial quantized pendulum angle
+SU_resolution1 = 2*pi/4000;
+
+SU_theta1_quantized = ...
+    round(SU_theta1_initial/SU_resolution1)*SU_resolution1;
