@@ -1,0 +1,43 @@
+Log,Block,Port,Samples,RepeatedTimes
+theta0,Furuta_SwingUp_Simulation/Simscape Plant,1,6001,0
+omega0,Furuta_SwingUp_Simulation/Simscape Plant,2,6001,0
+theta1,Furuta_SwingUp_Simulation/Simscape Plant,3,6001,0
+omega1,Furuta_SwingUp_Simulation/Simscape Plant,4,6001,0
+wrappedAngle,Furuta_SwingUp_Simulation/MATLAB Function,1,6001,0
+qArm,Furuta_SwingUp_Simulation/Simscape Plant/PS-Simulink Converter2,1,6005,0
+wArm,Furuta_SwingUp_Simulation/Simscape Plant/PS-Simulink Converter3,1,6005,0
+qPend,Furuta_SwingUp_Simulation/Simscape Plant/PS-Simulink Converter4,1,6005,0
+wPend,Furuta_SwingUp_Simulation/Simscape Plant/PS-Simulink Converter5,1,6005,0
+energy,Furuta_SwingUp_Simulation/SwingUp_Controller,2,6001,0
+targetEnergy,Furuta_SwingUp_Simulation/Constant,1,1,0
+safe,Furuta_SwingUp_Simulation/transition gaurd,1,6001,0
+capture,Furuta_SwingUp_Simulation/transition gaurd,2,6001,0
+lost,Furuta_SwingUp_Simulation/transition gaurd,3,6001,0
+faultCode,Furuta_SwingUp_Simulation/transition gaurd,4,6001,0
+mode,Furuta_SwingUp_Simulation/Chart,1,6001,0
+activeState,Furuta_SwingUp_Simulation/Chart,3,6001,0
+motorEnable,Furuta_SwingUp_Simulation/Chart,2,6001,0
+controllerSelect,Furuta_SwingUp_Simulation/Constant7,1,1,0
+uSwing,Furuta_SwingUp_Simulation/SwingUp_Controller,1,6001,0
+uLQR,Furuta_SwingUp_Simulation/LQR_Controller,1,6001,0
+uPID,Furuta_SwingUp_Simulation/PID_Controller,1,6005,0
+uPP,Furuta_SwingUp_Simulation/PolePlacement_Controller,1,6001,0
+uSAC,Furuta_SwingUp_Simulation/SAC_Controller,1,6001,0
+uSelected,Furuta_SwingUp_Simulation/Multiport Switch,1,6005,0
+uFinal,Furuta_SwingUp_Simulation/Switch,1,6005,0
+uLimited,Furuta_SwingUp_Simulation/Voltage Limitation/Saturation1,1,6005,0
+vPreSat,Furuta_SwingUp_Simulation/Voltage Limitation/V_max,1,6005,0
+vLimited,Furuta_SwingUp_Simulation/Voltage Limitation,1,6005,0
+vApplied,Furuta_SwingUp_Simulation/PWM and Dead Zone,1,6005,0
+pwm,Furuta_SwingUp_Simulation/PWM and Dead Zone/PWM_Integer,1,6005,0
+disturbance,Furuta_SwingUp_Simulation/Simscape Plant/Sum,1,6001,0
+start,Furuta_SwingUp_Simulation/Data Type Conversion,1,6001,0
+estop,Furuta_SwingUp_Simulation/Constant3,1,1,0
+stopSignal,Furuta_SwingUp_Simulation/Constant2,1,1,0
+resetSignal,Furuta_SwingUp_Simulation/Constant1,1,1,0
+externalFault,Furuta_SwingUp_Simulation/Constant4,1,1,0
+enablePID,Furuta_SwingUp_Simulation/AND1,1,6001,0
+gate,Furuta_SwingUp_Simulation/AND,1,6001,0
+vLQRraw,Furuta_SwingUp_Simulation/LQR_Controller/State Controller/LQR Controller,1,6001,0
+aPrev,Furuta_SwingUp_Simulation/SAC_Controller/action_history,1,6001,0
+aPrev2,Furuta_SwingUp_Simulation/SAC_Controller/action_history,2,6001,0
