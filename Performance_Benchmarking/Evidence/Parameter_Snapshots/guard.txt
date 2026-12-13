@@ -1,0 +1,54 @@
+function [safe,capture,lost,faultCode] = guards( ...
+    theta0,omega0,theta1,omega1,estop,fault)
+
+%% Wrap pendulum angle around upright position
+theta1 = mod(theta1 + pi,2*pi) - pi;
+
+%% Safety fault detection
+faultCode = 0;
+
+if ~all(isfinite([theta0,omega0,theta1,omega1]))
+    faultCode = 1;
+
+elseif estop
+    faultCode = 2;
+
+elseif fault
+    faultCode = 3;
+
+elseif abs(theta0) >= pi/2
+    faultCode = 4;
+
+elseif abs(omega0) >= 35
+    faultCode = 5;
+
+elseif abs(omega1) >= 65
+    faultCode = 6;
+
+end
+
+%% Safety condition
+safe = (faultCode == 0);
+
+%% Capture conditions
+% Determine when to switch from swing-up to stabilization
+
+capture = safe && ...
+          abs(theta1) < deg2rad(10) && ...
+          abs(omega1) < 2 && ...
+          abs(theta0) < deg2rad(25) && ...
+          abs(omega0) < 3;
+
+%% Loss of balance
+% Determine when to return to swing-up
+
+% Anticipate outward arm travel before the hard stop.
+% Simulation estimate only. The independent safety checks above take priority.
+aBrake = 60; % effective deceleration [rad/s^2]
+outward = sign(theta0)*omega0;
+armRisk = outward > 0 && abs(theta0) + outward^2/(2*aBrake) >= pi/2;
+
+lost = armRisk || abs(theta1) > deg2rad(20) || ...
+       abs(omega1) > 8;
+
+end
